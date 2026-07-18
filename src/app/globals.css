@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F7F5F2;
+  --foreground: #0F0F0F;
+}
+
+@theme {
+  --color-brand-bg-light: #F7F5F2;
+  --color-brand-bg-dark: #0F0F0F;
+  --color-brand-accent: #C5A059;
+  --color-brand-grey: #6B6B6B;
+  
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom transitions and scrollbar styling */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #C5A059;
+  color: #F7F5F2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A059;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a88241;
+}
+
+/* Custom styles for high-end feel */
+.text-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.text-sans {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Dark mode section locking helper */
+.theme-dark-lock {
+  --background: #0F0F0F;
+  --foreground: #F7F5F2;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Tactile Paper Grain Overlay Natively in CSS */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom spring transitions for hardware acceleration */
+.transition-spring {
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
